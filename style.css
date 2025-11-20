@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap');
+
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0f24, #081a3d);
+    padding: 20px;
+}
+
+/* --- TARJETA PRINCIPAL --- */
+.contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 900px;
+    background: rgba(17, 23, 46, 0.92);
+    backdrop-filter: blur(6px);
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #2a3d66;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TÍTULOS --- */
+h1 {
+    color: #4dd3ff;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    color: #96e7ff;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* --- LISTA --- */
+.lista ul li {
+    position: relative;
+    left: 0;
+    color: #ddd;
+    list-style: none;
+    margin: 8px 0;
+    border-left: 2px solid #4dd3ff; 
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.lista ul li::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #4dd3ff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: 0.4s;
+}
+
+.lista ul li:hover::before {
+    transform: scaleX(1);
+}
+
+.lista ul li:hover {
+    left: 10px;
+}
+
+.lista ul li span {
+    position: relative;
+    padding: 8px;
+    display: inline-block;
+    z-index: 1;
+    transition: 0.4s;    
+}
+
+.lista ul li:hover span {
+    color: #0a0f24;
+}
+
+/* --- FOTO --- */
+.foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #4dd3ff;
+    box-shadow: 0 0 20px rgba(77, 211, 255, 0.3);
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(77, 211, 255, 0.2); }
+    to { box-shadow: 0 0 25px rgba(77, 211, 255, 0.6); }
+}
+
+/* --- FOOTER --- */
+footer {
+    margin-top: 25px;
+    color: #9ab7ff;
+    text-align: center;
+    font-size: 14px;
+}
